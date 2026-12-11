@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUTD ISDT Computing and Design Learning JC1 programme 2026 — Team 7</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- STICKY NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#hero" class="brand">SUTD ISDT JC1 2026 · Team 7</a>
+      <nav class="nav-links" aria-label="Section navigation">
+        <a href="#hero">Overview</a>
+        <a href="#team">Team 7</a>
+        <a href="#python-workshop">Python</a>
+        <a href="#physical-ai-talk">Physical AI</a>
+        <a href="#rpi-workshop">Raspberry Pi</a>
+        <a href="#challenge-1">JetArm AI</a>
+        <a href="#challenge-2">Thymio</a>
+        <a href="#challenge-3">Canteen Rush</a>
+        <a href="#learnings">Learnings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: HERO -->
+    <section id="hero" class="section hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow pill-indigo">Team 7 Presentation</p>
+          <h1>SUTD ISDT Computing and Design Learning JC1 programme 2026</h1>
+          <p class="lead">
+            Showcasing our workshops, talks, robotics and AI challenges, demos, and key takeaways
+            as <span class="hl-teal">Team 7</span>.
+          </p>
+          <div class="hero-actions">
+            <a href="#team" class="btn btn-primary">Meet Team 7</a>
+            <a href="#python-workshop" class="btn btn-ghost">Workshops &amp; Talks</a>
+          </div>
+        </div>
+
+        <!-- HERO PHOTO SPOT (set path in MEDIA_CONFIG in script.js) -->
+        <div class="hero-media-card accent-top-indigo">
+          <img
+            id="heroPhotoImg"
+            src=""
+            alt="Programme or Team 7 highlight photo"
+            class="hero-photo hidden"
+          />
+          <div id="heroPhotoPlaceholder" class="photo-placeholder">
+            <p class="placeholder-title">Hero Photo Spot</p>
+            <p class="placeholder-sub">Set <code>heroPhoto</code> in <code>MEDIA_CONFIG</code> inside <code>script.js</code>.</p>
+          </div>
+          <div class="slot-controls">
+            <button type="button" class="btn btn-small btn-ghost" data-expand-target="heroPhotoImg">
+              Full Screen
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TEAM OVERVIEW + GROUP PHOTO LABELS -->
+    <section id="team" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow pill-teal">Section 2 · Team Overview</p>
+          <h2>Team 7</h2>
+          <p class="section-sub">
+            Three members collaborating across programming fundamentals, physical AI, hardware workshops, and team challenges.
+          </p>
+        </div>
+
+        <div class="group-photo-box accent-top-teal">
+          <div class="group-toolbar">
+            <button type="button" id="togglePinEditBtn" class="btn btn-small btn-secondary">
+              Move Name Labels: ON
+            </button>
+            <button type="button" id="resetPinsBtn" class="btn btn-small btn-ghost">
+              Reset Label Positions
+            </button>
+            <span class="hint-text">
+              Drag labels onto each person, check the % below, and paste into <code>MEDIA_CONFIG.groupPins</code> in <code>script.js</code>.
+            </span>
+          </div>
+
+          <div id="groupStage" class="group-stage">
+            <img
+              id="groupPhotoImg"
+              src=""
+              alt="Team 7 Group Photo"
+              class="group-photo hidden"
+            />
+            <div id="groupPhotoPlaceholder" class="photo-placeholder group-placeholder">
+              <p class="placeholder-title">Team 7 Group Photo</p>
+              <p class="placeholder-sub">Set <code>groupPhoto</code> in <code>MEDIA_CONFIG</code> inside <code>script.js</code>.</p>
+            </div>
+
+            <div class="name-pin" data-pin-id="m1" data-x="22" data-y="42" tabindex="0">
+              <span class="pin-dot"></span>
+              <span class="pin-text" contenteditable="true">Michael Jinwei Minuzzo</span>
+            </div>
+            <div class="name-pin" data-pin-id="m2" data-x="50" data-y="42" tabindex="0">
+              <span class="pin-dot"></span>
+              <span class="pin-text" contenteditable="true">Maramag Luis Santino Ugay</span>
+            </div>
+            <div class="name-pin" data-pin-id="m3" data-x="78" data-y="42" tabindex="0">
+              <span class="pin-dot"></span>
+              <span class="pin-text" contenteditable="true">Saravana Kumar Sri Charan</span>
+            </div>
+          </div>
+
+          <div id="pinCoordsReadout" class="coords-bar">Label positions (%): loading...</div>
+        </div>
+
+        <div class="two-col">
+          <div class="card accent-top-indigo">
+            <h3>Team Members</h3>
+            <ul class="clean-list">
+              <li><strong>Michael Jinwei Minuzzo</strong></li>
+              <li><strong>Maramag Luis Santino Ugay</strong></li>
+              <li><strong>Saravana Kumar Sri Charan</strong></li>
+            </ul>
+          </div>
+
+          <div class="card accent-top-violet">
+            <h3>Challenges Completed (Past 2 Days)</h3>
+            <ul class="clean-list">
+              <li><strong>Robotics &amp; AI: Can You Grab It Challenge</strong> — Wednesday afternoon</li>
+              <li><strong>Thymio Robot Challenge</strong> — Thursday morning</li>
+              <li><strong>Build with AI: Canteen Rush Challenge</strong> — Thursday afternoon</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PYTHON WORKSHOP -->
+    <section id="python-workshop" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow pill-amber">Workshop · Python Foundations</p>
+          <h2>Python Workshop</h2>
+          <p class="section-sub">
+            A fast-paced crash course on Python covering core syntax, data structures, control flow, and problem-solving.
+          </p>
+        </div>
+
+        <div class="feature-split">
+          <div class="card prose-card accent-top-amber">
+            <h3>Python Crash Course Highlights</h3>
+            <p>
+              We kicked off with a <span class="hl-amber">crash course on Python</span> that refreshed
+              essential building blocks—variables, loops, conditionals, functions, and lists/dictionaries—so
+              we could write clean scripts quickly during the robotics and AI sessions.
+            </p>
+            <p>
+              Having those fundamentals sharp right from the start made it much easier to test logic,
+              debug behavior, and move straight into hands-on hardware and simulation tasks.
+            </p>
+          </div>
+
+          <div class="card accent-top-teal">
+            <h3>Python Logo</h3>
+            <img id="pythonLogoImg" src="" alt="Python logo" class="slot-photo hidden" />
+            <div id="pythonLogoPlaceholder" class="photo-placeholder compact-placeholder">
+              <p class="placeholder-title">Python Logo Spot</p>
+              <p class="placeholder-sub">Set <code>pythonLogo</code> in <code>script.js</code>.</p>
+            </div>
+            <div class="slot-controls">
+              <button type="button" class="btn btn-small btn-ghost" data-expand-target="pythonLogoImg">
+                Full Screen
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHYSICAL AI TALK BY PROF JIHONG -->
+    <section id="physical-ai-talk" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow pill-violet">Talk · Physical AI</p>
+          <h2>Physical AI Talk by Prof Jihong</h2>
+          <p class="section-sub">
+            Insights on bridging AI algorithms with real-world physical systems—key talking points for our live speech.
+          </p>
+        </div>
+
+        <div class="card prose-card accent-top-violet">
+          <p>
+            Prof Jihong’s talk on <span class="hl-violet">Physical AI</span> connected software intelligence
+            with real-world sensors, actuators, and unpredictable environments. During our presentation,
+            we will build on these ideas and share our own live reflections and takeaways from the session.
+          </p>
+        </div>
+
+        <div class="three-col talk-grid">
+          <div class="card accent-top-violet">
+            <h3>Talk Photo 1</h3>
+            <img id="talkPhoto1Img" src="" alt="Physical AI talk photo 1" class="slot-photo hidden" />
+            <div id="talkPhoto1Placeholder" class="photo-placeholder compact-placeholder">
+              <p class="placeholder-title">Picture Spot 1</p>
+              <p class="placeholder-sub">Set <code>talkPhotos[0]</code> in <code>script.js</code>.</p>
+            </div>
+            <p class="mini-caption" contenteditable="true">Speaking note: improv cue for photo 1.</p>
+            <div class="slot-controls">
+              <button type="button" class="btn btn-small btn-ghost" data-expand-target="talkPhoto1Img">
+                Full Screen
+              </button>
+            </div>
+          </div>
+
+          <div class="card accent-top-indigo">
+            <h3>Talk Photo 2</h3>
+            <img id="talkPhoto2Img" src="" alt="Physical AI talk photo 2" class="slot-photo hidden" />
+            <div id="talkPhoto2Placeholder" class="photo-placeholder compact-placeholder">
+              <p class="placeholder-title">Picture Spot 2</p>
+              <p class="placeholder-sub">Set <code>talkPhotos[1]</code> in <code>script.js</code>.</p>
+            </div>
+            <p class="mini-caption" contenteditable="true">Speaking note: improv cue for photo 2.</p>
+            <div class="slot-controls">
+              <button type="button" class="btn btn-small btn-ghost" data-expand-target="talkPhoto2Img">
+                Full Screen
+              </button>
+            </div>
+          </div>
+
+          <div class="card accent-top-teal">
+            <h3>Talk Photo 3</h3>
+            <img id="talkPhoto3Img" src="" alt="Physical AI talk photo 3" class="slot-photo hidden" />
+            <div id="talkPhoto3Placeholder" class="photo-placeholder compact-placeholder">
+              <p class="placeholder-title">Picture Spot 3</p>
+              <p class="placeholder-sub">Set <code>talkPhotos[2]</code> in <code>script.js</code>.</p>
+            </div>
+            <p class="mini-caption" contenteditable="true">Speaking note: improv cue for photo 3.</p>
+            <div class="slot-controls">
+              <button type="button" class="btn btn-small btn-ghost" data-expand-target="talkPhoto3Img">
+                Full Screen
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RASPBERRY PI WORKSHOP -->
+    <section id="rpi-workshop" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow pill-emerald">Workshop · Embedded Hardware</p>
+          <h2>Raspberry Pi Workshop</h2>
+          <p class="section-sub">
+            Hands-on exploration of single-board computing, hardware setup, and physical computing workflows.
+          </p>
+        </div>
+
+        <div class="card prose-card accent-top-emerald">
+          <p>
+            In the <span class="hl-emerald">Raspberry Pi workshop</span>, we explored how compact
+            computing boards bridge code and physical hardware—getting comfortable with board layout,
+            setup, and practical embedded workflows.
+          </p>
+        </div>
+
+        <div class="two-col talk-grid">
+          <div class="card accent-top-emerald">
+            <h3>Raspberry Pi Board</h3>
+            <img id="rpiBoardImg" src="" alt="Raspberry Pi board photo" class="slot-photo hidden" />
+            <div id="rpiBoardPlaceholder" class="photo-placeholder compact-placeholder">
+              <p class="placeholder-title">Raspberry Pi Board Photo</p>
+              <p class="placeholder-sub">Set <code>rpiBoard</code> in <code>script.js</code>.</p>
+            </div>
+            <div class="slot-controls">
+              <button type="button" class="btn btn-small btn-ghost" data-expand-target="rpiBoardImg">
+                Full Screen
+              </button>
+            </div>
+          </div>
+
+          <div class="card accent-top-indigo">
+            <h3>Raspberry Pi Logo</h3>
+            <img id="rpiLogoImg" src="" alt="Raspberry Pi logo" class="slot-photo hidden" />
+            <div id="rpiLogoPlaceholder" class="photo-placeholder compact-placeholder">
+              <p class="placeholder-title">Raspberry Pi Logo Spot</p>
+              <p class="placeholder-sub">Set <code>rpiLogo</code> in <code>script.js</code>.</p>
+            </div>
+            <div class="slot-controls">
+              <button type="button" class="btn btn-small btn-ghost" data-expand-target="rpiLogoImg">
+                Full Screen
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHALLENGE 1 -->
+    <section id="challenge-1" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow pill-indigo">Challenge 1 · Wednesday Afternoon</p>
+          <h2>Challenge 1: Robotics &amp; AI — Can You Grab It</h2>
+        </div>
+
+        <div class="card prose-card accent-top-indigo">
+          <p>
+            For the sorting challenge, we chose a <span class="hl-indigo">watch</span> because its non-uniform,
+            distinctive geometry makes it much trickier to detect and grasp reliably than standard
+            objects like an eraser or ball. We wanted to test whether our model could generalize well
+            enough for the robot arm to pick it up cleanly.
+          </p>
+          <p>
+            We captured <span class="hl-indigo">over 100 photos</span> of the watch across varied lighting
+            conditions and angles, labelled the dataset using the JetArm system’s built-in labelling
+            tool, and trained the detection model in Google Colab—tweaking default training settings
+            to boost recognition accuracy.
+          </p>
+          <p>
+            After building the engine, our validation testing achieved a <span class="hl-teal">99.5% success rate</span>.
+            Notably, even when tested in a <span class="hl-amber">face-up orientation</span> that we had not
+            explicitly included in our training set, the model still detected and sorted the watch
+            successfully.
+          </p>
+        </div>
+
+        <div class="gallery-panel accent-top-indigo" data-gallery="c1">
+          <div class="gallery-header">
+            <div>
+              <h3>Photos &amp; Videos — Can You Grab It</h3>
+              <p class="gallery-note">Configured in <code>MEDIA_CONFIG.galleries.c1</code> in <code>script.js</code>. Click any item to enlarge.</p>
+            </div>
+          </div>
+          <div class="gallery-grid" id="gallery-c1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHALLENGE 2 -->
+    <section id="challenge-2" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow pill-teal">Challenge 2 · Thursday Morning</p>
+          <h2>Challenge 2: Thymio Robot Challenge</h2>
+          <p class="section-sub">
+            Working with Thymio—a compact two-wheeled robot equipped with proximity sensors around its
+            body and ground sensors underneath—we completed two stations and began work on a third.
+          </p>
+        </div>
+
+        <div class="stack-cards">
+          <div class="card accent-top-teal">
+            <h3>Station 1: Writing “SUTD”</h3>
+            <ul class="bullet-list">
+              <li>Attached a pen to the robot to write <span class="hl-teal">SUTD</span> on paper.</li>
+              <li>
+                Initially considered modularly hardcoding all 26 letters of the alphabet, but realized
+                that would take far too long within the time limit.
+              </li>
+              <li>
+                Switched to constructing the letters from <span class="hl-teal">straight segments of varying lengths</span>
+                combined with <span class="hl-teal">90-degree turns</span>.
+              </li>
+            </ul>
+          </div>
+
+          <div class="card accent-top-violet">
+            <h3>Station 2: Solving the Maze While Playing Music</h3>
+            <ul class="bullet-list">
+              <li>Used a <span class="hl-violet">left-wall following algorithm</span> to navigate through the maze.</li>
+              <li>
+                Read the front five horizontal proximity sensors to track the left wall at roughly
+                <span class="hl-violet">6 cm</span> while moving forward.
+              </li>
+              <li>
+                Stored note frequencies and durations in paired arrays and looped through them to play
+                <em>Twinkle, Twinkle, Little Star</em> continuously during navigation.
+              </li>
+            </ul>
+          </div>
+
+          <div class="card station3-card accent-top-amber">
+            <div>
+              <h3>Station 3 (In Progress): 2D Line Following — Planned Algorithm</h3>
+              <ul class="bullet-list">
+                <li>
+                  <span class="hl-amber">Adaptive Start Localization:</span> Designed to handle starting from either
+                  start point without manual reconfiguration.
+                </li>
+                <li>
+                  <span class="hl-amber">Starting Point Identification:</span> The robot advances until its ground
+                  sensors reach the grey region, executes a left turn, and uses white/black surface
+                  readings to determine which starting position it began from.
+                </li>
+                <li>
+                  <span class="hl-amber">Closed-Loop Line Tracking:</span> Continuously drives along the black path and
+                  automatically corrects back toward the black line whenever ground sensors detect white.
+                </li>
+              </ul>
+            </div>
+
+            <div class="map-slot">
+              <img
+                id="thymioMapImg"
+                src=""
+                alt="Thymio Station 3 2D line-following map from workshop slides"
+                class="map-photo hidden"
+              />
+              <div id="thymioMapPlaceholder" class="photo-placeholder compact-placeholder">
+                <p class="placeholder-title">Station 3 Map Image</p>
+                <p class="placeholder-sub">Set <code>thymioMap</code> in <code>script.js</code>.</p>
+              </div>
+              <div class="slot-controls">
+                <button type="button" class="btn btn-small btn-ghost" data-expand-target="thymioMapImg">
+                  Full Screen
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-panel accent-top-teal" data-gallery="c2">
+          <div class="gallery-header">
+            <div>
+              <h3>Photos &amp; Videos — Thymio Challenge</h3>
+              <p class="gallery-note">Configured in <code>MEDIA_CONFIG.galleries.c2</code> in <code>script.js</code>. Click any item to enlarge.</p>
+            </div>
+          </div>
+          <div class="gallery-grid" id="gallery-c2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHALLENGE 3 -->
+    <section id="challenge-3" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow pill-emerald">Challenge 3 · Thursday Afternoon</p>
+          <h2>Challenge 3: Build with AI — Canteen Rush Challenge</h2>
+        </div>
+
+        <div class="card prose-card accent-top-emerald">
+          <p>
+            In the Canteen Rush fleet challenge, <span class="hl-emerald">1–4 autonomous delivery robots</span> operate simultaneously
+            to pick up and deliver orders under time limits while minimizing delivery time and energy
+            cost. Robots only perceive nearby cells within limited sight, do not know closed doors or
+            surprise obstacles (like carts) in advance, and must avoid collisions, restricted zones,
+            and standing on or adjacent to people.
+          </p>
+          <p>
+            Our controller equips each robot with persistent local memory for seen closed doors and
+            obstacles, inter-robot messaging (<code>view.send</code> / <code>view.inbox</code>) to
+            share discoveries and dock/park status, priority-aware BFS routing, right-of-way and
+            sidestepping/retreat behavior in narrow corridors, and person-proximity safety checks.
+          </p>
+        </div>
+
+        <div class="gallery-panel accent-top-emerald" data-gallery="c3">
+          <div class="gallery-header">
+            <div>
+              <h3>Photos &amp; Videos — Canteen Rush</h3>
+              <p class="gallery-note">Configured in <code>MEDIA_CONFIG.galleries.c3</code> in <code>script.js</code>. Click any item to enlarge.</p>
+            </div>
+          </div>
+          <div class="gallery-grid" id="gallery-c3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEY LEARNINGS -->
+    <section id="learnings" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow pill-violet">Section 6 · Reflections</p>
+          <h2>Key Learnings &amp; Reflections</h2>
+        </div>
+
+        <div class="three-col">
+          <div class="card accent-top-indigo">
+            <h3>Data &amp; Generalization</h3>
+            <p>
+              Diverse training examples and careful tuning pay off—training our watch detector across
+              varied angles and lighting helped it handle unseen orientations cleanly.
+            </p>
+          </div>
+          <div class="card accent-top-teal">
+            <h3>Simplicity Under Constraints</h3>
+            <p>
+              Whether writing letters with Thymio or coordinating multi-robot traffic, structured,
+              composable behaviors beat brittle over-complicated logic under tight time limits.
+            </p>
+          </div>
+          <div class="card accent-top-amber">
+            <h3>Teamwork &amp; Iteration</h3>
+            <p>
+              Testing early, observing real edge cases (like corridors, sensors, and edge cases), and
+              iterating together kept our momentum strong across all three challenges.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>SUTD ISDT Computing and Design Learning JC1 programme 2026 · Team 7</span>
+      <span>Put media files in <code>media/</code> and list them in <code>MEDIA_CONFIG</code> in <code>script.js</code>.</span>
+    </div>
+  </footer>
+
+  <!-- FULL-SCREEN LIGHTBOX MODAL FOR IMAGES & VIDEOS -->
+  <div id="lightboxModal" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Full screen media viewer">
+    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close full screen view">
+      ✕ Close
+    </button>
+    <div class="lightbox-stage">
+      <img id="lightboxImg" src="" alt="" class="lightbox-media hidden" />
+      <video id="lightboxVideo" src="" controls autoplay playsinline class="lightbox-media hidden"></video>
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
